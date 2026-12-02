@@ -311,6 +311,27 @@ const supabaseClient = window.supabase.createClient(
 </script>
 render();
 </script>
+<div id="adminLogin" style="background:#181818;padding:20px;margin:20px;border-radius:12px;color:white">
+  <h2>CHAI BARI WORLD – ADMIN</h2>
+  <input id="adminEmail" type="email" placeholder="Email" style="padding:12px;width:90%;margin:5px">
+  <input id="adminPassword" type="password" placeholder="Parolă" style="padding:12px;width:90%;margin:5px">
+  <button onclick="loginAdmin()" style="padding:12px;background:#ff7900;color:white;border:0;border-radius:6px">Conectare</button>
+  <p id="adminMessage"></p>
+</div>
 
+<script>
+async function loginAdmin() {
+  const email = document.getElementById("adminEmail").value;
+  const password = document.getElementById("adminPassword").value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  document.getElementById("adminMessage").textContent =
+    error ? error.message : "Te-ai conectat cu succes!";
+}
+</script>
 </body>
 </html>
