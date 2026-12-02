@@ -297,7 +297,18 @@ function searchMovies(){
    ?"block":"none";
  });
 }
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const SUPABASE_URL = https://tupsvgxoipbgwzpyltby.supabase.co/rest/v1/
+const SUPABASE_KEY = sb_publishable_QBAhwYQCi7I7GlftPlyuew_-Da3V8Wa
+
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 render();
 </script>
 
